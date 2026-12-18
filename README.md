@@ -1,6 +1,6 @@
 # Fabrício Figueiredo's Portfolio
 
-Welcome to my personal portfolio project! This website is a showcase of my skills, projects, and a way to connect with me. It’s a reflection of my journey as a Backend Developer, and I’m proud to say that this entire project was created in a single stretch of inspiration and hard work on **02/01/2025** and the early hours of **03/01/2025**, right after arriving home from iFood at **6 PM**. It’s now past midnight, and I’m still here refining and polishing—because that's how passion and dedication look like! 😄
+Welcome to my personal portfolio. It showcases my games, software prototypes and English lessons, and it's a way to connect with me. I design and prototype software with AI, build games in Godot, and teach English. The site was first built in a single stretch of work on **02/01/2025** and keeps evolving.
 
 This portfolio is **still a work in progress**, but I’m constantly improving and updating it with new features, projects, and enhancements. Stay tuned as I continue to refine and add to it!
 
