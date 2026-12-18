@@ -53,7 +53,7 @@ The website is structured as follows:
 
 1. Clone this repository to your local machine:
    ```bash
-   git clone https://github.com/Fab1471/portfolio
+   git clone https://github.com/iamfabri/portfolio
 
 2. Navigate to the project directory:
 
@@ -76,7 +76,7 @@ If you’ve made it this far, thank you for checking out my work! I’m excited 
 
 Connect with Me
 LinkedIn: Fabrício Figueiredo
-GitHub: Fab1471
+GitHub: iamfabri
 WhatsApp: +447404769743
 Email: ism.fabri@gmail.com
 Let's build something amazing together! 🚀

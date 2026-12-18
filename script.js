@@ -1,27 +1,32 @@
+// Prefix to reach the site root from the current page ("" on the home page, "../" inside /pages/)
+const ROOT = window.location.pathname.includes('/pages/') ? '../' : '';
+
 function loadHTML(divID, filepath) {
-    fetch(filepath)
+    fetch(ROOT + filepath)
         .then(response => response.text())
         .then(data => {
-            document.getElementById(divID).innerHTML = data;
+            const container = document.getElementById(divID);
+            container.innerHTML = data;
+            // Component links are written from the site root; add the prefix for this page
+            container.querySelectorAll('a[href]').forEach(link => {
+                const href = link.getAttribute('href');
+                if (!/^(https?:|mailto:|tel:|#|\/)/.test(href)) {
+                    link.setAttribute('href', ROOT + href);
+                }
+            });
         })
         .catch(error => console.error('Error loading HTML:', error));
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    const pagePath = window.location.pathname;
-    console.log(window.location);
-    if (pagePath.includes('/pages/')) {
-        loadHTML('header', '../components/header.html');
-        loadHTML('footer', '../components/footer.html');
-    } else {
-        loadHTML('header', 'components/header.html');
-        loadHTML('footer', 'components/footer.html');      
-    }
+    loadHTML('header', 'components/header.html');
+    loadHTML('footer', 'components/footer.html');
 });
 
 
 document.addEventListener('DOMContentLoaded', function() {
     const cardContainer = document.querySelector('.cards-education'); // Container for the cards
+    if (!cardContainer) return; // This page has no carousel
     const cards = document.querySelectorAll('.card'); // All the card elements
     const totalCards = cards.length; // Total number of cards
     let currentIndex = 0; // Current index of the card being displayed
@@ -98,22 +103,3 @@ document.addEventListener('DOMContentLoaded', function() {
 
     updateCarousel(); // Initial update of the carousel position
 });
-
-
-/*
-document.addEventListener('DOMContentLoaded', function() {
-    const isGitHubPages = window.location.hostname === 'fab1471.'; // Verify if the website is hosted on GitHub Pages
-    const repoName = 'Portfolio' // Repository name. .
-
-    if (isGitHubPages) {
-        const links = document.querySelectorAll('a');
-        links.forEach(link => {
-            let href = link.getAttribute('href');
-            if (!href.startsWith('/') && !href.includes('http')) {
-                link.setAttribute('href', `/${repoName}/${href}`);
-            }
-        });
-    };
-});
-
-*/
