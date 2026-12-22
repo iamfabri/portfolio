@@ -19,7 +19,7 @@ export const links = {
 
 const en = {
   siteName: 'Fabri · Portfolio',
-  title: 'Fabri · I build working tools with AI',
+  title: 'Fabri · From idea to working software',
   description:
     'Fabrício Figueiredo (Fabri) builds tools and prototypes with AI and automation. Live projects you can open and try.',
   skip: 'Skip to content',
@@ -28,7 +28,7 @@ const en = {
   switchLabel: 'Ver em português',
   switchText: 'PT-BR',
   theme: 'Dark mode',
-  h1: 'I build working tools with AI, and automate the boring parts.',
+  h1: 'First in my head. Next on the blueprint. Then AI lays the bricks.',
   intro:
     "I'm Fabri, an English teacher from Varginha, Brazil, with degrees in Languages and in Systems Analysis and Development. I turn ideas into prototypes you can open and test.",
   seeProjects: 'See the projects',
@@ -106,7 +106,7 @@ const en = {
   about: 'About and contact',
   aboutText: [
     'I am a teacher, trained in Languages and in Systems Analysis and Development. Teaching taught me to explain one thing clearly, notice where the explanation failed and try again. A good specification asks for the same.',
-    'I speak Portuguese (native), English and Spanish. I am studying Python and Django, and building Pathfinder along the way.',
+    'I speak Portuguese (native), English and Spanish. I am studying Python and Django, and building Pathfinder along the way. What I am after is a calm, happy life with room to keep creating and inventing. In my career, that means growing into a software architect and working remotely on what I love.',
   ],
   contact: 'To talk, find me on LinkedIn or GitHub.',
   hub: 'iamfabri.com, my hub',
@@ -121,7 +121,7 @@ const en = {
 
 const pt: typeof en = {
   siteName: 'Fabri · Portfólio',
-  title: 'Fabri · Crio ferramentas que funcionam com IA',
+  title: 'Fabri · Da ideia ao software funcionando',
   description:
     'Fabrício Figueiredo (Fabri) cria ferramentas e protótipos com IA e automação. Projetos no ar para abrir e testar.',
   skip: 'Pular para o conteúdo',
@@ -130,7 +130,7 @@ const pt: typeof en = {
   switchLabel: 'View in English',
   switchText: 'EN',
   theme: 'Modo escuro',
-  h1: 'Crio ferramentas que funcionam com IA e automatizo a parte chata.',
+  h1: 'Primeiro na cabeça. Depois na planta. Aí a IA assenta os tijolos.',
   intro:
     'Sou o Fabri, professor de inglês de Varginha (MG), formado em Letras e em Análise e Desenvolvimento de Sistemas. Transformo ideias em protótipos que dá para abrir e testar.',
   seeProjects: 'Ver os projetos',
@@ -208,7 +208,7 @@ const pt: typeof en = {
   about: 'Sobre e contato',
   aboutText: [
     'Sou professor, formado em Letras e em Análise e Desenvolvimento de Sistemas. Ensinar me treinou a explicar uma coisa com clareza, perceber onde a explicação falhou e tentar de novo. Uma boa especificação pede o mesmo.',
-    'Falo português (nativo), inglês e espanhol. Estudo Python e Django e, no caminho, estou construindo o Pathfinder.',
+    'Falo português (nativo), inglês e espanhol. Estudo Python e Django e, no caminho, estou construindo o Pathfinder. O que eu busco é uma vida calma e feliz, com espaço para continuar criando e inventando. Na carreira, isso é crescer até arquiteto de software e trabalhar remoto no que gosto.',
   ],
   contact: 'Para conversar, me procure no LinkedIn ou no GitHub.',
   hub: 'iamfabri.com, meu hub',
