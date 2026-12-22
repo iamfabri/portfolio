@@ -40,7 +40,7 @@ const en = {
   smaller: 'Smaller projects',
   method: 'How I work with AI',
   methodIntro:
-    'I understand the problem, write the specification, choose the path, direct the models, test, fix and publish.',
+    'I understand the problem, write the specification, choose the path, orchestrate the models, then read the code, test, fix and publish. AI lays the bricks, but nothing ships until I have inspected the work.',
   steps: [
     {
       title: 'Understand the problem',
@@ -142,7 +142,7 @@ const pt: typeof en = {
   smaller: 'Projetos menores',
   method: 'Como eu trabalho com IA',
   methodIntro:
-    'Entendo o problema, escrevo a especificação, escolho o caminho, dirijo os modelos, testo, corrijo e publico.',
+    'Entendo o problema, escrevo a especificação, escolho o caminho, orquestro os modelos, leio o código, testo, corrijo e publico. A IA assenta os tijolos, mas nada vai ao ar sem a minha vistoria.',
   steps: [
     {
       title: 'Entender o problema',
