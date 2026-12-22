@@ -1,4 +1,5 @@
 ---
+import { newTab } from '../lib/url';
 import Layout from '../layouts/Layout.astro';
 import Lantern from './Lantern.astro';
 import ProjectImage from './ProjectImage.astro';
@@ -64,16 +65,16 @@ const toolGroups: { name: string; items: { tool: string; proof: { label: string;
     <p class="lead">{t.intro}</p>
     <p class="actions">
       <a class="button primary" href="#projects">{t.seeProjects}</a>
-      <a class="button" href={links.linkedin}>{t.linkedin}</a>
+      <a class="button" href={links.linkedin} {...newTab(links.linkedin)}>{t.linkedin}</a>
     </p>
     <div class="spotlight">
       <button class="torch" type="button" aria-pressed="false" aria-label={t.lantern} title={t.lantern}><Lantern /></button>
       <div class="beam" aria-hidden="true"></div>
       <figure>
-        <a href={hero.url} tabindex="-1" aria-hidden="true">
+        <a href={hero.url} {...newTab(hero.url)} tabindex="-1" aria-hidden="true">
           <ProjectImage project={hero.entry} sizes="(max-width: 60rem) 92vw, 46rem" eager />
         </a>
-        <figcaption><strong><a href={hero.url}>{hero.title}</a></strong> {hero.data.summary}</figcaption>
+        <figcaption><strong><a href={hero.url} {...newTab(hero.url)}>{hero.title}</a></strong> {hero.data.summary}</figcaption>
       </figure>
     </div>
   </section>
@@ -87,18 +88,18 @@ const toolGroups: { name: string; items: { tool: string; proof: { label: string;
         return (
           <li class:list={['project', { 'no-image': !item.data.image }]}>
             {item.data.image && (
-              <a class="shot" href={url} tabindex="-1" aria-hidden="true">
+              <a class="shot" href={url} {...newTab(url)} tabindex="-1" aria-hidden="true">
                 <ProjectImage project={item} sizes="(max-width: 52rem) 92vw, 36rem" />
               </a>
             )}
             <div>
-              <h3><a href={url}>{item.data.title}</a></h3>
+              <h3><a href={url} {...newTab(url)}>{item.data.title}</a></h3>
               <p>{item.data.summary}</p>
               <p class="state">{item.data.status}</p>
               <ul class="inline-links">
-                <li><a href={url} aria-label={t.readMoreLabel(item.data.title)}>{t.readMore}</a></li>
+                <li><a href={url} {...newTab(url)} aria-label={t.readMoreLabel(item.data.title)}>{t.readMore}</a></li>
                 {item.data.links.map((link) => (
-                  <li><a href={link.url} aria-label={`${link.label}: ${item.data.title}`}>{link.label} <span aria-hidden="true">↗</span></a></li>
+                  <li><a href={link.url} {...newTab(link.url)} aria-label={`${link.label}: ${item.data.title}`}>{link.label} <span aria-hidden="true">↗</span></a></li>
                 ))}
               </ul>
             </div>
@@ -110,7 +111,7 @@ const toolGroups: { name: string; items: { tool: string; proof: { label: string;
     <h3 class="smaller-title">{t.smaller}</h3>
     <ul class="small-list">
       {small.map((item) => (
-        <li><a href={item.data.links[0]!.url}>{item.data.title}</a> <span>{item.data.summary}</span></li>
+        <li><a href={item.data.links[0]!.url} {...newTab(item.data.links[0]!.url)}>{item.data.title}</a> <span>{item.data.summary}</span></li>
       ))}
     </ul>
   </section>
@@ -160,7 +161,7 @@ const toolGroups: { name: string; items: { tool: string; proof: { label: string;
                   <span class="tool">{item.tool}</span>
                   <span class="proof">
                     {item.proof.length === 0 ? t.noProof : item.proof.map((proof, index) => (
-                      <Fragment>{index > 0 && ', '}<a href={proof.url}>{proof.label}</a></Fragment>
+                      <Fragment>{index > 0 && ', '}<a href={proof.url} {...newTab(proof.url)}>{proof.label}</a></Fragment>
                     ))}
                   </span>
                 </li>
@@ -178,9 +179,9 @@ const toolGroups: { name: string; items: { tool: string; proof: { label: string;
       {t.aboutText.map((paragraph) => <p>{paragraph}</p>)}
       <p>{t.contact}</p>
       <p class="actions">
-        <a class="button primary" href={links.linkedin}>LinkedIn</a>
-        <a class="button" href={links.github}>GitHub</a>
-        <a class="button" href={links.hub}>{t.hub}</a>
+        <a class="button primary" href={links.linkedin} {...newTab(links.linkedin)}>LinkedIn</a>
+        <a class="button" href={links.github} {...newTab(links.github)}>GitHub</a>
+        <a class="button" href={links.hub} {...newTab(links.hub)}>{t.hub}</a>
       </p>
     </div>
   </section>

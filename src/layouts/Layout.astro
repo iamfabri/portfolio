@@ -4,7 +4,7 @@ import frauncesUrl from '../assets/fonts/fraunces.woff2?url';
 import atkinsonUrl from '../assets/fonts/atkinson.woff2?url';
 import Lantern from '../components/Lantern.astro';
 import { htmlLang, links, otherLang, pagePath, ui, type Lang } from '../lib/i18n';
-import { withBase } from '../lib/url';
+import { newTab, withBase } from '../lib/url';
 
 interface Props {
   lang: Lang;
@@ -88,9 +88,9 @@ const home = pagePath(lang);
       <div class="wrap">
         <p>{t.footer}</p>
         <ul>
-          <li><a href={links.linkedin}>LinkedIn</a></li>
-          <li><a href={links.github}>GitHub</a></li>
-          <li><a href={links.hub}>iamfabri.com</a></li>
+          <li><a href={links.linkedin} {...newTab(links.linkedin)}>LinkedIn</a></li>
+          <li><a href={links.github} {...newTab(links.github)}>GitHub</a></li>
+          <li><a href={links.hub} {...newTab(links.hub)}>iamfabri.com</a></li>
         </ul>
       </div>
     </footer>
