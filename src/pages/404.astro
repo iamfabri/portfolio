@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { pagePath, ui } from '../lib/i18n';
+---
+
+<Layout lang="en" title={ui.en.notFound} noindex>
+  <div class="wrap project-page">
+    <h1>{ui.en.notFound}</h1>
+    <p><a href={pagePath('en')}>{ui.en.notFoundHome}</a></p>
+    <p lang="pt-BR">{ui['pt-br'].notFound}. <a href={pagePath('pt-br')}>{ui['pt-br'].notFoundHome}</a></p>
+  </div>
+</Layout>
