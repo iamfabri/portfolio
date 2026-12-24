@@ -3,7 +3,7 @@ title: Teacher Fabri
 summary: Aulas de inglês explicadas em português, com exercícios corrigidos na hora.
 kind: featured
 order: 4
-status: No ar, em fase inicial. A primeira aula é Verb to be; outras áreas aparecem como "em breve".
+status: No ar, com aulas de gramática e vocabulário. Outras áreas aparecem como "em breve".
 image: ../../../assets/projects/english.png
 imageAlt: Página inicial do Teacher Fabri, em verde-escuro, com um caderno mostrando o verbo to be
 imageCaption: Captura da página no ar.

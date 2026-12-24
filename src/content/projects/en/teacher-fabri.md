@@ -3,7 +3,7 @@ title: Teacher Fabri
 summary: English lessons explained in Portuguese, with exercises corrected on the spot.
 kind: featured
 order: 4
-status: Online, in an early stage. The first lesson is Verb to be; other areas are marked as coming soon.
+status: Online, with grammar and vocabulary lessons. Other areas are marked as coming soon.
 image: ../../../assets/projects/english.png
 imageAlt: Home page of Teacher Fabri, in dark green, with a notebook showing the verb to be
 imageCaption: Screenshot of the live page.

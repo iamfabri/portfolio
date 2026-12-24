@@ -34,7 +34,7 @@ The build fails if a translation is missing.
 - `astro.config.mjs`: `site` and `base` (change `base` here only)
 - `.github/workflows/deploy.yml`: checks and publishes on push to `main` (needs Pages set to GitHub Actions)
 
-Live at https://iamfabri.com/portfolio/. The previous version is kept at https://iamfabri.com/portfolio-v1/.
+Live at https://iamfabri.com/portfolio/.
 
 ### Credits
 
@@ -74,7 +74,7 @@ O build falha se faltar uma tradução.
 - `astro.config.mjs`: `site` e `base` (mude o `base` só aqui)
 - `.github/workflows/deploy.yml`: testa e publica a cada push na `main` (o Pages precisa estar em GitHub Actions)
 
-No ar em https://iamfabri.com/portfolio/. A versão anterior continua em https://iamfabri.com/portfolio-v1/.
+No ar em https://iamfabri.com/portfolio/.
 
 ### Créditos
 
