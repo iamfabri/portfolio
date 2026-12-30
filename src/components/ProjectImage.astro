@@ -1,0 +1,36 @@
+---
+import { getImage } from 'astro:assets';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  sizes: string;
+  eager?: boolean;
+}
+
+const { project, sizes, eager = false } = Astro.props;
+const { image, imageNarrow, imageAlt = '' } = project.data;
+if (!image) throw new Error(`${project.id} has no image`);
+const widths = [480, 800, 1200].filter((width) => width < image.width).concat(Math.min(image.width, 1600));
+const full = await getImage({ src: image, widths, format: 'webp' });
+const narrow = imageNarrow
+  ? await getImage({ src: imageNarrow, widths: [480, imageNarrow.width], format: 'webp' })
+  : undefined;
+---
+
+<picture>
+  {narrow && imageNarrow && (
+    <source media="(max-width: 40rem)" srcset={narrow.srcSet.attribute} sizes={sizes} width={imageNarrow.width} height={imageNarrow.height} />
+  )}
+  <img
+    src={full.src}
+    srcset={full.srcSet.attribute}
+    sizes={sizes}
+    width={image.width}
+    height={image.height}
+    alt={imageAlt}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    decoding="async"
+  />
+</picture>

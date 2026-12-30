@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import type { Lang } from '../lib/i18n';
+import { email, info } from '../lib/info';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = info[lang].contact;
+---
+
+<Layout lang={lang} page="contact/" title={t.title} description={`${t.heading} ${t.detail}`}>
+  <div class="wrap project-page">
+    <h1>{t.title}</h1>
+    <div class="prose">
+      <p>{t.intro}</p>
+      <h2>{t.heading}</h2>
+      <p>{t.detail}</p>
+      <p>{t.more}</p>
+      <p class="mail">
+        <a href={`mailto:${email}`}>{email}</a>
+        <button type="button" class="copy-mail" data-mail={email} data-done={t.copied} aria-live="polite" hidden>{t.copy}</button>
+      </p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>(".copy-mail");
+  if (button && navigator.clipboard) {
+    const label = button.textContent;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.mail ?? "");
+        button.textContent = button.dataset.done ?? "";
+        setTimeout(() => (button.textContent = label), 2000);
+      } catch {}
+    });
+  }
+</script>

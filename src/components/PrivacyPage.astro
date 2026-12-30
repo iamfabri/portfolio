@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import type { Lang } from '../lib/i18n';
+import { email, info } from '../lib/info';
+import { newTab } from '../lib/url';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = info[lang].privacy;
+---
+
+<Layout lang={lang} page="privacy/" title={t.title} description={t.items.slice(0, 2).join(' ')}>
+  <div class="wrap project-page">
+    <h1>{t.title}</h1>
+    <div class="prose">
+      <p>{t.updated}: <time datetime="2026-12-27">{t.date}</time>.</p>
+      <h2>{t.who[0]}</h2>
+      <p>{t.who[1]}</p>
+      <h2>{t.does}</h2>
+      <ul>{t.items.map((item) => <li>{item}</li>)}</ul>
+      <h2>{t.write[0]}</h2>
+      <p>{t.write[1]}</p>
+      <p><a href={`mailto:${email}`}>{email}</a></p>
+      <h2>{t.hosting[0]}</h2>
+      <p>{t.hosting[1]}</p>
+      <p><a href={t.statementUrl} {...newTab(t.statementUrl)}>{t.statement}</a></p>
+      <h2>{t.links[0]}</h2>
+      <p>{t.links[1]}</p>
+      <h2>{t.changes[0]}</h2>
+      <p>{t.changes[1]}</p>
+    </div>
+  </div>
+</Layout>
